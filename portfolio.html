@@ -365,21 +365,6 @@
             color: var(--gray); line-height: 1.85; margin-bottom: 18px; font-size: 0.97rem;
         }
         .about-text p strong { color: var(--white); }
-        .about-stats {
-            display: grid; grid-template-columns: 1fr 1fr;
-            gap: 16px; margin-top: 36px;
-        }
-        .stat-card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 12px; padding: 22px;
-            transition: border-color 0.3s, transform 0.3s;
-        }
-        .stat-card:hover { border-color: rgba(184,79,255,0.3); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(184,79,255,0.1); }
-        .stat-num {
-            font-size: 2.2rem; font-weight: 700;
-            color: var(--cyan); font-family: 'JetBrains Mono', monospace;
-        }
-        .stat-lbl { color: var(--gray); font-size: 0.8rem; margin-top: 4px; }
 
         .gh-activity {
             grid-column: 1 / -1;
@@ -1117,27 +1102,9 @@
                     <h2 class="section-title">Building Systems <span>That Scale</span></h2>
                 </div>
                 <p class="reveal">I'm a <strong>B.Tech Computer Science graduate</strong> from SRM Institute of Science &amp; Technology, Chennai (CGPA 8.81/10, May 2026), with a strong foundation in backend engineering, ML systems, and distributed architectures.</p>
-                <p class="reveal reveal-d1">At <strong>Paytm's Loyalty Division</strong>, I architected a real-time fraud-detection system using geolocation filters and anomaly scoring, engineered a Python/Flask/SQL microservices backend serving fraud-scoring at <strong>100K+ requests/day</strong>, and shipped <strong>zero-downtime deployments</strong> with Prometheus monitoring and structured logging.</p>
+                <p class="reveal reveal-d1">At <strong>Paytm's Loyalty Division</strong>, I architected a real-time fraud-detection system using geolocation filters and anomaly scoring, engineered a Python/Flask/SQL microservices backend for fraud-scoring, and shipped <strong>zero-downtime deployments</strong> with Prometheus monitoring and structured logging.</p>
                 <p class="reveal reveal-d2">I love sitting at the intersection of <strong>ML systems</strong> and <strong>production engineering</strong> — writing models that aren't just accurate but fast, observable, and maintainable at scale. Currently exploring <strong>LLM fine-tuning, Kubernetes, and Distributed Systems</strong>.</p>
-                <div class="about-stats reveal reveal-d3">
-                    <div class="stat-card">
-                        <div class="stat-num" data-target="1" data-suffix="">0</div>
-                        <div class="stat-lbl">IEEE SPICES 2026 paper accepted</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num" data-target="300" data-suffix="+">0</div>
-                        <div class="stat-lbl">LeetCode problems solved</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num" data-target="10" data-suffix="+">0</div>
-                        <div class="stat-lbl">GitHub repositories</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num" data-target="3" data-suffix="">0</div>
-                        <div class="stat-lbl">Hackathon &amp; competition podiums</div>
-                    </div>
-                </div>
-                <div class="gh-activity reveal reveal-d4">
+                <div class="gh-activity reveal reveal-d3">
                     <div class="gh-activity-head">
                         <span class="gh-prompt">$ git log --since="1 year ago" --date=short --format=%ad | sort | uniq -c</span>
                     </div>
@@ -1581,6 +1548,26 @@
                 </div>
             </div>
 
+            <!-- TacticEye -->
+            <div class="project-card reveal">
+                <div class="proj-thumb" style="background:linear-gradient(135deg, rgba(57,255,136,.18), rgba(199,125,255,.10))"><span>⚽</span></div>
+                <div class="proj-head">
+                    <div class="proj-icon">⚽</div>
+                    <div class="proj-index">10</div>
+                </div>
+                <div class="proj-badge">ML · Computer Vision</div>
+                <h3 class="proj-title">TacticEye — AI Soccer Tactical Analysis</h3>
+                <p class="proj-desc">Trained a custom YOLOv8 object detector from scratch on <strong>15,798 annotated instances</strong> across 663 images, achieving <strong>77.4% mAP50</strong> and <strong>85.7% precision</strong> on a held-out test set. Implements multi-object tracking (ByteTrack) and an unsupervised team-classification system (KMeans clustering on jersey color) requiring no manual labeling. Built a homography-based tactical radar projecting player positions onto a top-down pitch diagram in real time, deployed as a live Streamlit web app.</p>
+                <div class="proj-tags">
+                    <span class="tag">Python</span><span class="tag">YOLOv8</span>
+                    <span class="tag">OpenCV</span><span class="tag">ByteTrack</span><span class="tag">Streamlit</span>
+                </div>
+                <div class="proj-links">
+                    <a href="https://github.com/nehal1222/Tactic-Eye" target="_blank" class="proj-link"><i class="fab fa-github"></i> Code</a>
+                    <a href="https://tactic-eye.streamlit.app/" target="_blank" class="proj-link proj-link-live"><i class="fas fa-arrow-up-right-from-square"></i> Live</a>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
@@ -1616,7 +1603,7 @@
                     <div class="tl-period">May 2025 – Jul 2025 &nbsp;·&nbsp; Ghaziabad, India</div>
                     <ul class="tl-desc">
                         <li>Architected and deployed a real-time fraud-detection system using geolocation filters and anomaly scoring to flag suspicious UPI transactions, evaluating model performance via precision-recall trade-off analysis to balance fraud capture against false positives.</li>
-                        <li>Engineered a Python/Flask/SQL microservices backend serving fraud-scoring at <strong style="color:var(--white)">100K+ requests/day</strong>; optimized for latency via connection pooling and query optimization, with Prometheus monitoring and structured logging supporting manual review workflows.</li>
+                        <li>Engineered a Python/Flask/SQL microservices backend for fraud-scoring, optimized for latency via connection pooling and query optimization, with Prometheus monitoring and structured logging supporting manual review workflows.</li>
                         <li>Built data-validation pipelines to ensure schema consistency across ingestion flows, reducing downstream ML feature and data errors; collaborated with product, QA, and DevOps on staged rollouts to ship <strong style="color:var(--white)">zero-downtime deployments</strong>.</li>
                     </ul>
                 </div>
@@ -2031,7 +2018,7 @@ document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; })
     $ring.style.left   = rx + 'px'; $ring.style.top   = ry + 'px';
     requestAnimationFrame(cursorLoop);
 })();
-document.querySelectorAll('a,button,.project-card,.skill-card,.stat-card,.cert-card').forEach(el => {
+document.querySelectorAll('a,button,.project-card,.skill-card,.cert-card').forEach(el => {
     el.addEventListener('mouseenter', () => { $cursor.style.width = '20px'; $cursor.style.height = '20px'; $ring.style.width = '52px'; $ring.style.height = '52px'; });
     el.addEventListener('mouseleave', () => { $cursor.style.width = ''; $cursor.style.height = ''; $ring.style.width = ''; $ring.style.height = ''; });
 });
@@ -2074,26 +2061,6 @@ const barObs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.w + '%'; barObs.unobserve(e.target); } });
 }, { threshold: 0.5 });
 document.querySelectorAll('.skill-fill').forEach(el => barObs.observe(el));
-
-/* ─── Counter animation ─────────────────────────── */
-function animateNum(el, target, suffix) {
-    let n = 0, step = target / 55;
-    const t = setInterval(() => {
-        n = Math.min(n + step, target);
-        el.textContent = Math.floor(n) + suffix;
-        if (n >= target) clearInterval(t);
-    }, 18);
-}
-const statsObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-        if (e.isIntersecting) {
-            e.target.querySelectorAll('.stat-num').forEach(el => animateNum(el, +el.dataset.target, el.dataset.suffix));
-            statsObs.unobserve(e.target);
-        }
-    });
-}, { threshold: 0.6 });
-const $stats = document.querySelector('.about-stats');
-if ($stats) statsObs.observe($stats);
 
 /* ─── GitHub-style contribution grid ────────────── */
 (function ghActivity() {

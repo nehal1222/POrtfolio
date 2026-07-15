@@ -246,6 +246,13 @@
             font-size: 0.86rem; line-height: 1.85; color: var(--gray);
         }
         .who-text strong { color: var(--ink); font-weight: 600; }
+        .who-traits {
+            margin-top: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem; letter-spacing: 0.08em;
+            color: var(--green);
+        }
+        .who-traits .sep { color: var(--purple); margin: 0 8px; }
         .offer-list { display: flex; flex-direction: column; gap: 16px; }
         .offer-item { display: flex; gap: 14px; align-items: flex-start; }
         .offer-icon {
@@ -304,24 +311,32 @@
         <div class="about-card">
             <h2>Who <span>Am I</span></h2>
             <p class="who-text">
-                <strong>B.Tech CS graduate</strong> and backend/ML engineer. At <strong>Paytm</strong> I
-                built a real-time, geolocation-based fraud-detection system for UPI transactions.
+                <strong>B.Tech CS graduate</strong> (SRM, 8.81 CGPA) and backend/ML engineer. At <strong>Paytm</strong> I
+                built a real-time fraud-detection backend for UPI transactions. My GPU runtime
+                prediction research was accepted at <strong>IEEE SPICES 2026</strong>, and I've shipped everything from
+                AI coaching platforms to computer-vision sports analytics.
+                Off the clock, I'm usually gaming or with my nose in a book.
             </p>
+            <p class="who-traits">Analyzer<span class="sep">·</span>Observer<span class="sep">·</span>Learner<span class="sep">·</span>Improver<span class="sep">·</span>Hustler</p>
         </div>
         <div class="about-card">
-            <h2>What I <span>Offer</span></h2>
+            <h2>What I've <span>Built</span></h2>
             <div class="offer-list">
                 <div class="offer-item">
-                    <div class="offer-icon">⚙️</div>
-                    <div><h3>Backend Systems</h3><p>REST/GraphQL APIs, microservices, production-grade Python at scale.</p></div>
+                    <div class="offer-icon">🔮</div>
+                    <div><h3>GPU Runtime Forecaster</h3><p>Hybrid DL predictor for cross-GPU runtime transfer — accepted at IEEE SPICES 2026.</p></div>
                 </div>
                 <div class="offer-item">
-                    <div class="offer-icon">🧠</div>
-                    <div><h3>ML &amp; Data</h3><p>Fraud models, forecasting, and end-to-end data pipelines that ship.</p></div>
+                    <div class="offer-icon">🐛</div>
+                    <div><h3>BugSage</h3><p>Live AI debugging coach consolidating 10 engineering workflows into one interface.</p></div>
                 </div>
                 <div class="offer-item">
-                    <div class="offer-icon">📊</div>
-                    <div><h3>Full-Stack Delivery</h3><p>React dashboards, ServiceNow apps — shipped products, not slideware.</p></div>
+                    <div class="offer-icon">🧭</div>
+                    <div><h3>Ground Truth</h3><p>LLM-powered knowledge graph pipeline with human-in-the-loop review.</p></div>
+                </div>
+                <div class="offer-item">
+                    <div class="offer-icon">💼</div>
+                    <div><h3>Paytm Internship</h3><p>Real-time fraud-detection backend for UPI transactions.</p></div>
                 </div>
             </div>
         </div>
