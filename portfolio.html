@@ -27,23 +27,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
-        /* Cert toast */
-        #cert-toast {
-            position: fixed; bottom: 32px; left: 50%;
-            transform: translateX(-50%) translateY(60px);
-            background: rgba(20,17,31,0.97);
-            border: 1px solid rgba(199,125,255,0.2);
-            color: #C77DFF;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem; letter-spacing: 0.08em;
-            padding: 11px 22px; border-radius: 3px;
-            z-index: 9997; pointer-events: none;
-            opacity: 0; white-space: nowrap;
-            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
-        #cert-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
         body {
             background: var(--bg);
             color: var(--white);
@@ -682,35 +665,6 @@
         .fgroup input:focus, .fgroup textarea:focus { border-color: var(--cyan); }
         .fgroup textarea { height: 130px; }
 
-        /* ══════════════════════════════════════════
-           CERT IMAGE MODAL
-        ══════════════════════════════════════════ */
-        #cert-modal {
-            display: none; position: fixed; inset: 0; z-index: 5000;
-            background: rgba(10,10,16,0.92); backdrop-filter: blur(12px);
-            align-items: center; justify-content: center; padding: 24px;
-        }
-        #cert-modal.open { display: flex; }
-        #cert-modal img {
-            max-width: min(90vw, 860px); max-height: 85vh;
-            border-radius: 16px; border: 1px solid rgba(184,79,255,0.3);
-            box-shadow: 0 0 60px rgba(184,79,255,0.2), 0 12px 60px rgba(0,0,0,0.4);
-            object-fit: contain;
-        }
-        #cert-modal-close {
-            position: absolute; top: 24px; right: 32px;
-            background: none; border: 1px solid rgba(184,79,255,0.3);
-            color: #EDE6FF; font-size: 1.4rem; cursor: pointer;
-            width: 42px; height: 42px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            transition: border-color 0.2s, color 0.2s;
-        }
-        #cert-modal-close:hover { border-color: #39FF88; color: #39FF88; }
-        #cert-modal-name {
-            position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
-            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
-            color: #C77DFF; letter-spacing: 0.1em;
-        }
 
         /* updated cert card */
         .cert-card {
@@ -731,6 +685,18 @@
             transition: transform 0.4s; opacity: 0.85;
         }
         .cert-thumb:hover img { transform: scale(1.05); opacity: 1; }
+        .cert-logo-thumb {
+            background: #F5F3F8; text-decoration: none;
+            padding: 22px;
+        }
+        .cert-logo-thumb img {
+            width: auto; height: auto;
+            max-width: 78%; max-height: 62%;
+            object-fit: contain;
+            opacity: 1;
+            transition: transform 0.4s;
+        }
+        .cert-logo-thumb:hover img { transform: scale(1.08); }
         .cert-thumb-placeholder {
             width: 100%; height: 100%;
             display: flex; flex-direction: column;
@@ -1059,9 +1025,6 @@
     </style>
 </head>
 <body>
-
-<!-- cert coming-soon toast -->
-<div id="cert-toast"></div>
 
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
@@ -1715,23 +1678,17 @@
             <h2 class="section-title">Credentials &amp; <span>Learning</span></h2>
         </div>
         <p class="reveal certs-intro">
-            <span class="pc-prompt">$</span> verify --certs --interactive &nbsp;·&nbsp; click any card to view full image
+            <span class="pc-prompt">$</span> verify --certs --interactive &nbsp;·&nbsp; also listed on LinkedIn
         </p>
         <div class="certs-grid">
 
             <!-- ServiceNow CSA + CAD -->
             <div class="cert-card reveal" style="--cert-i:0">
-                <div class="cert-thumb" onclick="openCert('certs/servicenow.jpg','ServiceNow CSA & CAD')">
+                <a class="cert-thumb cert-logo-thumb" href="https://linkedin.com/in/nehal-sinha-261a67249" target="_blank" rel="noopener">
                     <span class="cert-verified"><span class="cert-verified-dot"></span>VERIFIED</span>
-                    <img src="certs/servicenow.jpg" alt="ServiceNow Certificate"
-                         onerror="this.parentNode.classList.add('no-img');this.style.display='none'">
-                    <div class="cert-thumb-placeholder">
-                        <span class="icon">🧩</span>
-                        <span>ADD CERT IMAGE</span>
-                        <span style="font-size:0.65rem;opacity:0.6">certs/servicenow.jpg</span>
-                    </div>
-                    <div class="cert-thumb-overlay"><span>VIEW CERTIFICATE</span></div>
-                </div>
+                    <img src="https://logo.clearbit.com/servicenow.com" alt="ServiceNow logo" onerror="this.style.display='none'">
+                    <div class="cert-thumb-overlay"><span>VIEW ON LINKEDIN</span></div>
+                </a>
                 <div class="cert-info">
                     <h4>ServiceNow CSA &amp; CAD</h4>
                     <p>Certified System Administrator &amp; Application Developer — ITSM, HRSD, ITOM, Scoped Apps, ATF</p>
@@ -1741,17 +1698,11 @@
 
             <!-- Oracle GenAI -->
             <div class="cert-card reveal reveal-d1" style="--cert-i:1">
-                <div class="cert-thumb" onclick="openCert('certs/oracle.jpg','Oracle — Generative AI Professional')">
+                <a class="cert-thumb cert-logo-thumb" href="https://linkedin.com/in/nehal-sinha-261a67249" target="_blank" rel="noopener">
                     <span class="cert-verified"><span class="cert-verified-dot"></span>VERIFIED</span>
-                    <img src="certs/oracle.jpg" alt="Oracle Certificate"
-                         onerror="this.parentNode.classList.add('no-img');this.style.display='none'">
-                    <div class="cert-thumb-placeholder">
-                        <span class="icon">🤖</span>
-                        <span>ADD CERT IMAGE</span>
-                        <span style="font-size:0.65rem;opacity:0.6">certs/oracle.jpg</span>
-                    </div>
-                    <div class="cert-thumb-overlay"><span>VIEW CERTIFICATE</span></div>
-                </div>
+                    <img src="https://logo.clearbit.com/oracle.com" alt="Oracle logo" onerror="this.style.display='none'">
+                    <div class="cert-thumb-overlay"><span>VIEW ON LINKEDIN</span></div>
+                </a>
                 <div class="cert-info">
                     <h4>Oracle — Generative AI Professional</h4>
                     <p>LLMs, prompt engineering, and enterprise AI application patterns</p>
@@ -1761,17 +1712,11 @@
 
             <!-- NPTEL Data Mining -->
             <div class="cert-card reveal reveal-d2" style="--cert-i:2">
-                <div class="cert-thumb" onclick="openCert('certs/nptel.jpg','NPTEL — Data Mining')">
+                <a class="cert-thumb cert-logo-thumb" href="https://linkedin.com/in/nehal-sinha-261a67249" target="_blank" rel="noopener">
                     <span class="cert-verified"><span class="cert-verified-dot"></span>VERIFIED</span>
-                    <img src="certs/nptel.jpg" alt="NPTEL Certificate"
-                         onerror="this.parentNode.classList.add('no-img');this.style.display='none'">
-                    <div class="cert-thumb-placeholder">
-                        <span class="icon">📊</span>
-                        <span>ADD CERT IMAGE</span>
-                        <span style="font-size:0.65rem;opacity:0.6">certs/nptel.jpg</span>
-                    </div>
-                    <div class="cert-thumb-overlay"><span>VIEW CERTIFICATE</span></div>
-                </div>
+                    <img src="https://logo.clearbit.com/nptel.ac.in" alt="NPTEL logo" onerror="this.style.display='none'">
+                    <div class="cert-thumb-overlay"><span>VIEW ON LINKEDIN</span></div>
+                </a>
                 <div class="cert-info">
                     <h4>NPTEL — Data Mining</h4>
                     <p>Pattern recognition, clustering, classification, association rules, large-scale data analysis</p>
@@ -1781,17 +1726,11 @@
 
             <!-- Cardiff Met -->
             <div class="cert-card reveal reveal-d3" style="--cert-i:3">
-                <div class="cert-thumb" onclick="openCert('certs/cardiff.jpg','Cardiff Metropolitan University')">
+                <a class="cert-thumb cert-logo-thumb" href="https://linkedin.com/in/nehal-sinha-261a67249" target="_blank" rel="noopener">
                     <span class="cert-verified"><span class="cert-verified-dot"></span>VERIFIED</span>
-                    <img src="certs/cardiff.jpg" alt="Cardiff Met Certificate"
-                         onerror="this.parentNode.classList.add('no-img');this.style.display='none'">
-                    <div class="cert-thumb-placeholder">
-                        <span class="icon">🎓</span>
-                        <span>ADD CERT IMAGE</span>
-                        <span style="font-size:0.65rem;opacity:0.6">certs/cardiff.jpg</span>
-                    </div>
-                    <div class="cert-thumb-overlay"><span>VIEW CERTIFICATE</span></div>
-                </div>
+                    <img src="https://logo.clearbit.com/cardiffmet.ac.uk" alt="Cardiff Metropolitan University logo" onerror="this.style.display='none'">
+                    <div class="cert-thumb-overlay"><span>VIEW ON LINKEDIN</span></div>
+                </a>
                 <div class="cert-info">
                     <h4>Cardiff Metropolitan University</h4>
                     <p>Software Engineering Practices — SDLC, agile methodologies, testing, and quality assurance</p>
@@ -1801,17 +1740,11 @@
 
             <!-- Google Android Internship -->
             <div class="cert-card reveal reveal-d1" style="--cert-i:4">
-                <div class="cert-thumb" onclick="openCert('certs/google-android.jpg','Google for Developers — Android Developer Virtual Internship')">
+                <a class="cert-thumb cert-logo-thumb" href="https://linkedin.com/in/nehal-sinha-261a67249" target="_blank" rel="noopener">
                     <span class="cert-verified"><span class="cert-verified-dot"></span>VERIFIED</span>
-                    <img src="certs/google-android.jpg" alt="Google Android Certificate"
-                         onerror="this.parentNode.classList.add('no-img');this.style.display='none'">
-                    <div class="cert-thumb-placeholder">
-                        <span class="icon">🤖</span>
-                        <span>ADD CERT IMAGE</span>
-                        <span style="font-size:0.65rem;opacity:0.6">certs/google-android.jpg</span>
-                    </div>
-                    <div class="cert-thumb-overlay"><span>VIEW CERTIFICATE</span></div>
-                </div>
+                    <img src="https://logo.clearbit.com/google.com" alt="Google logo" onerror="this.style.display='none'">
+                    <div class="cert-thumb-overlay"><span>VIEW ON LINKEDIN</span></div>
+                </a>
                 <div class="cert-info">
                     <h4>Google for Developers</h4>
                     <p>Android Developer Virtual Internship — 10 weeks, Jan–Mar 2024. NEAT / AICTE / EduSkills. Grade: <strong>Outstanding (E)</strong></p>
@@ -1821,17 +1754,11 @@
 
             <!-- AWS Forage -->
             <div class="cert-card reveal reveal-d2" style="--cert-i:5">
-                <div class="cert-thumb" onclick="openCert('certs/aws-forage.jpg','AWS — Solutions Architecture Job Simulation')">
+                <a class="cert-thumb cert-logo-thumb" href="https://linkedin.com/in/nehal-sinha-261a67249" target="_blank" rel="noopener">
                     <span class="cert-verified"><span class="cert-verified-dot"></span>VERIFIED</span>
-                    <img src="certs/aws-forage.jpg" alt="AWS Forage Certificate"
-                         onerror="this.parentNode.classList.add('no-img');this.style.display='none'">
-                    <div class="cert-thumb-placeholder">
-                        <span class="icon">☁️</span>
-                        <span>ADD CERT IMAGE</span>
-                        <span style="font-size:0.65rem;opacity:0.6">certs/aws-forage.jpg</span>
-                    </div>
-                    <div class="cert-thumb-overlay"><span>VIEW CERTIFICATE</span></div>
-                </div>
+                    <img src="https://logo.clearbit.com/aws.amazon.com" alt="AWS logo" onerror="this.style.display='none'">
+                    <div class="cert-thumb-overlay"><span>VIEW ON LINKEDIN</span></div>
+                </a>
                 <div class="cert-info">
                     <h4>AWS — Solutions Architecture Job Simulation</h4>
                     <p>Designed scalable, simple hosting architecture. Completed Aug 2023 via Forage. Practical tasks in cloud architecture and AWS service selection.</p>
@@ -1841,17 +1768,11 @@
 
             <!-- McKinsey Forward -->
             <div class="cert-card reveal reveal-d3" style="--cert-i:6">
-                <div class="cert-thumb" onclick="openCert('certs/mckinsey.jpg','McKinsey & Company — Forward Program')">
+                <a class="cert-thumb cert-logo-thumb" href="https://linkedin.com/in/nehal-sinha-261a67249" target="_blank" rel="noopener">
                     <span class="cert-verified"><span class="cert-verified-dot"></span>VERIFIED</span>
-                    <img src="certs/mckinsey.jpg" alt="McKinsey Certificate"
-                         onerror="this.parentNode.classList.add('no-img');this.style.display='none'">
-                    <div class="cert-thumb-placeholder">
-                        <span class="icon">📋</span>
-                        <span>ADD CERT IMAGE</span>
-                        <span style="font-size:0.65rem;opacity:0.6">certs/mckinsey.jpg</span>
-                    </div>
-                    <div class="cert-thumb-overlay"><span>VIEW CERTIFICATE</span></div>
-                </div>
+                    <img src="https://logo.clearbit.com/mckinsey.com" alt="McKinsey & Company logo" onerror="this.style.display='none'">
+                    <div class="cert-thumb-overlay"><span>VIEW ON LINKEDIN</span></div>
+                </a>
                 <div class="cert-info">
                     <h4>McKinsey &amp; Company — Forward Program</h4>
                     <p>Completed McKinsey's Forward Program — focused on future skills, leadership, problem-solving, and professional development for emerging talent.</p>
@@ -1878,13 +1799,6 @@
         </div>
     </div>
 </section>
-
-<!-- ═══ CERT IMAGE MODAL ═══ -->
-<div id="cert-modal" onclick="closeCert(event)">
-    <button id="cert-modal-close" onclick="closeCert()">✕</button>
-    <img id="cert-modal-img" src="" alt="Certificate">
-    <span id="cert-modal-name"></span>
-</div>
 
 <!-- ═══ COURSES ═══ -->
 <section id="courses">
@@ -2216,23 +2130,6 @@ document.querySelectorAll('.project-card').forEach(card => {
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
 });
-
-/* ─── Certificate image modal ───────────────────── */
-function openCert(src, name) {
-    const toast = document.getElementById('cert-toast');
-    toast.textContent = '⧗  ' + name + ' — uploading soon';
-    toast.classList.add('show');
-    clearTimeout(openCert._t);
-    openCert._t = setTimeout(() => toast.classList.remove('show'), 2600);
-}
-function closeCert(e) {
-    if (e && e.target !== document.getElementById('cert-modal') &&
-        e.target !== document.getElementById('cert-modal-close') &&
-        !document.getElementById('cert-modal-close').contains(e.target)) return;
-    document.getElementById('cert-modal').classList.remove('open');
-    document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCert({ target: document.getElementById('cert-modal') }); });
 
 /* ─── Contact form (Formspree) ──────────────────── */
 async function handleSubmit(e) {
